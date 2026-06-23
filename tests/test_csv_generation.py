@@ -33,7 +33,7 @@ def test_reasoning_generation():
     reasoning = generate_reasoning(row, 1, 95.0)
     assert isinstance(reasoning, str)
     assert len(reasoning) > 0
-    assert "ML Engineer with 5.0 yrs; 8 AI core skills;" in reasoning
+    assert "ML Engineer with 5.0 yrs; 8 AI core skills; response rate 0.75" in reasoning
 
 
 def test_reasoning_includes_candidate_id():

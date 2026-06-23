@@ -31,3 +31,24 @@ def render_top100_table(rows: list[dict]):
             "final_score": st.column_config.NumberColumn("Score", format="%.2f"),
         },
     )
+
+
+def render_submission_table(rows: list[dict]):
+    if not rows:
+        st.info("No data to display")
+        return
+
+    df = pd.DataFrame(rows)
+    if "rank" in df.columns:
+        df["rank"] = df["rank"].astype(int)
+    if "score" in df.columns:
+        df["score"] = pd.to_numeric(df["score"], errors="coerce")
+
+    st.dataframe(
+        df[["candidate_id", "rank", "score", "reasoning"]],
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "score": st.column_config.NumberColumn("Score", format="%.4f"),
+        },
+    )

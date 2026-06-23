@@ -11,8 +11,8 @@ def validate_txt_file(path: str) -> tuple[bool, str]:
     size = os.path.getsize(path)
     if size == 0:
         return False, "File is empty"
-    if size > 10 * 1024 * 1024:
-        return False, "File exceeds 10MB limit"
+    if size > 1024 * 1024 * 1024:
+        return False, "File exceeds 1GB limit"
     try:
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
@@ -32,8 +32,8 @@ def validate_jsonl_file(path: str) -> tuple[bool, str]:
     size = os.path.getsize(path)
     if size == 0:
         return False, "File is empty"
-    if size > 600 * 1024 * 1024:
-        return False, "File exceeds 600MB limit"
+    if size > 1024 * 1024 * 1024:
+        return False, "File exceeds 1GB limit"
     try:
         if path.endswith(".gz"):
             import gzip
